@@ -2,8 +2,8 @@
 
 Campaign website for Kimberley Guiry, Langford City Council (BC municipal election, October 17, 2026).
 
-- Live: https://kimberleyguiry.github.io/kim-2026/
-- Domain: https://www.kimberleyguiry.ca (not yet pointed at GitHub Pages)
+- Live: https://kimberleyguiry.ca/
+- GitHub Pages project URL (redirects once the custom domain is set): https://kimberleyguiry.github.io/kim-2026/
 
 ## The site
 
@@ -45,13 +45,9 @@ The forms have no backend: they need a submission endpoint (and a payment provid
 
 `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main` that changes it, or on demand from the Actions tab.
 
-While the site is served from `kimberleyguiry.github.io/kim-2026/`, the workflow runs `tools/set-base-path.py` to prefix the site's root-relative links with `/kim-2026`. To move to the real domain:
+While the site is served from `kimberleyguiry.github.io/kim-2026/`, the workflow runs `tools/set-base-path.py` to prefix the site's root-relative links with `/kim-2026`. With a custom domain configured (and `site/CNAME` present), Pages reports an empty base path and the site is published with root-relative URLs unchanged.
 
-1. Add `site/CNAME` containing `www.kimberleyguiry.ca`.
-2. Set the custom domain under Settings → Pages.
-3. Point the domain's DNS at GitHub Pages.
-
-The workflow then publishes `site/` unchanged.
+`site/CNAME` must stay in the published artifact or GitHub may clear the custom domain on the next deploy.
 
 ## Other folders
 
