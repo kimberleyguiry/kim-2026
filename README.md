@@ -32,14 +32,14 @@ npx serve@14.2.4 site    # http://localhost:3000
 
 ## Forms
 
-The sign-up, contact, feedback, volunteer, lawn sign and donation forms are switched off. Each one shows an email link (vote@kimberleyguiry.ca) instead, except the donation form, which has no replacement. The original forms are kept as HTML comments.
+The sign-up, contact, feedback, volunteer and lawn sign forms are switched off. Each one shows an email link (vote@kimberleyguiry.ca) instead. The original forms are kept as HTML comments.
 
 ```bash
 python3 tools/toggle-forms.py enable    # restore the forms
 python3 tools/toggle-forms.py disable   # switch them off again
 ```
 
-The forms have no backend: they need a submission endpoint (and a payment provider for donations) before they are turned back on.
+The forms have no backend: they need a submission endpoint before they are turned back on.
 
 ## Deployment
 
